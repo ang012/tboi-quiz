@@ -1,0 +1,697 @@
+:root {
+  --bg: #151212;
+  --surface: #211c1c;
+  --border: #3a3030;
+  --text: #f2e9e9;
+  --muted: #a39292;
+  --gold: #e2b857;
+  --success: #3a8f4c;
+  --danger: #c93b3b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 3rem;
+}
+
+/* Przyklejony nagłówek podążający przy scrollowaniu */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(21, 18, 18, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border);
+  padding: 0.9rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.header-top-row h1 {
+  font-size: 1.35rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.controls-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Globalny pasek wpisywania w nagłówku */
+.global-guess-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.global-search {
+  flex: 1;
+  min-width: 260px;
+}
+
+.global-feedback {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 1.2rem;
+}
+
+.global-feedback.success {
+  color: #7ee092;
+}
+
+.global-feedback.error {
+  color: #f59b9b;
+}
+
+.global-feedback.info {
+  color: var(--gold);
+}
+
+/* Przełącznik Hardmode */
+.hardmode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s;
+}
+
+.hardmode-toggle:has(input:checked) {
+  border-color: var(--danger);
+  background: rgba(201, 59, 59, 0.14);
+}
+
+.hardmode-toggle input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 34px;
+  height: 18px;
+  background: #3a3030;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: #d8cccc;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.hardmode-toggle input:checked + .toggle-slider {
+  background: var(--danger);
+}
+
+.hardmode-toggle input:checked + .toggle-slider::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.toggle-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.hardmode-toggle:has(input:checked) .toggle-label {
+  color: #ff8a8a;
+}
+
+.progress-text {
+  font-size: 0.95rem;
+  background: var(--surface);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.83rem;
+}
+
+.reset-btn:hover {
+  border-color: var(--danger);
+  color: #f5b5b5;
+}
+
+/* Sekcje wersji i siatka przedmiotów */
+.collection-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.version-section {
+  margin-bottom: 2rem;
+}
+
+.version-title {
+  font-size: 1.15rem;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--gold);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 6px;
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.item-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2b2424;
+  border: 1px solid #382f2f;
+  border-radius: 6px;
+  cursor: pointer;
+  scroll-margin-top: 145px;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+}
+
+.item-cell:hover {
+  transform: scale(1.14);
+  background: #3a3030;
+  border-color: var(--gold);
+  z-index: 2;
+}
+
+.item-cell.unlocked {
+  background: #222e24;
+  border-color: #3a6343;
+}
+
+.item-cell.unlocked.hardmode-win {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 6px rgba(226, 184, 87, 0.35);
+}
+
+/* Animacja wyróżnienia po odblokowaniu z górnego paska */
+@keyframes unlockPulse {
+  0% {
+    transform: scale(1.35);
+    box-shadow: 0 0 18px rgba(126, 224, 146, 0.9);
+    border-color: #7ee092;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+.item-cell.just-unlocked {
+  animation: unlockPulse 0.9s ease-out;
+  z-index: 5;
+}
+
+.item-cell img {
+  width: auto;
+  height: auto;
+  max-width: 44px;
+  max-height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.item-cell:not(.unlocked) img {
+  filter: brightness(0);
+}
+
+/* Tooltip po najechaniu */
+.hover-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #120f0f;
+  border: 1px solid var(--gold);
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  z-index: 50;
+  max-width: 260px;
+}
+
+.tooltip-version {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+.tooltip-quote {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.tooltip-name {
+  margin-top: 0.3rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #7ee092;
+}
+
+/* Modal po kliknięciu */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+.close-modal {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #fff;
+}
+
+.modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  background: #302727;
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hardmode-badge {
+  background: rgba(201, 59, 59, 0.2);
+  border-color: var(--danger);
+  color: #ff8a8a;
+}
+
+.id-badge {
+  color: var(--muted);
+}
+
+.modal-sprite-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 84px;
+  background: #2b2424;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+#modal-sprite {
+  width: auto;
+  height: auto;
+  max-width: 72px;
+  max-height: 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: filter 0.35s ease;
+}
+
+#modal-sprite.silhouette {
+  filter: brightness(0);
+}
+
+.modal-quote {
+  text-align: center;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.modal-revealed-name {
+  text-align: center;
+  color: #7ee092;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hints-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.hint-btn {
+  padding: 0.55rem;
+  background: #2d2626;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hint-btn:hover:not(:disabled) {
+  background: #3b3232;
+}
+
+.hint-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.hints-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.hint-text {
+  background: #171313;
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  border-left: 3px solid var(--gold);
+}
+
+/* Wspólne style pól wpisywania i autouzupełniania */
+.search-wrapper {
+  position: relative;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-wrapper input {
+  flex: 1;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.98rem;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: #141111;
+  color: var(--text);
+  outline: none;
+}
+
+.search-wrapper input:focus {
+  border-color: var(--gold);
+}
+
+.submit-btn {
+  padding: 0 1.1rem;
+  background: var(--danger);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.submit-btn:hover {
+  background: #e04848;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #1d1818;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  list-style: none;
+  z-index: 60;
+}
+
+.autocomplete-list li {
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  border-bottom: 1px solid #292222;
+}
+
+.autocomplete-list li:hover,
+.autocomplete-list li.active {
+  background: #332a2a;
+}
+
+.feedback-msg {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #f59b9b;
+}
+
+.hidden {
+  display: none !important;
+}
+.lang-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.lang-btn:hover {
+  border-color: var(--gold);
+  background: #2e2727;
+}
+/* =========================================
+   RESPONSYWNOŚĆ — URZĄDZENIA MOBILNE
+   ========================================= */
+
+/* Wyłączenie dymka hover na ekranach dotykowych (tam tapnięcie od razu otwiera modal) */
+@media (hover: none) and (pointer: coarse) {
+  .hover-tooltip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  body {
+    padding-bottom: 2rem;
+  }
+
+  /* Kompaktowy przyklejony nagłówek, żeby nie zasłaniał całej siatki */
+  .sticky-header {
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .header-top-row {
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .header-top-row h1 {
+    font-size: 1.1rem;
+  }
+
+  /* Ukrywamy długi opis na telefonie dla oszczędności miejsca w pionie */
+  .subtitle {
+    display: none;
+  }
+
+  .controls-area {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .lang-btn,
+  .hardmode-toggle,
+  .progress-text,
+  .reset-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .toggle-slider {
+    width: 28px;
+    height: 16px;
+  }
+
+  .toggle-slider::after {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hardmode-toggle input:checked + .toggle-slider::after {
+    transform: translateX(12px);
+  }
+
+  /* Pasek wpisywania u góry */
+  .global-guess-bar {
+    gap: 0.4rem;
+  }
+
+  .global-search {
+    min-width: 100%;
+  }
+
+  /* 16px zapobiega automatycznemu zoomowaniu ekranu przez iOS/Safari przy pisaniu */
+  .search-wrapper input {
+    font-size: 16px;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .submit-btn {
+    padding: 0 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .global-feedback {
+    font-size: 0.82rem;
+  }
+
+  /* Siatka przedmiotów — mniejsze marginesy i gęstsze kafelki pod kciuk */
+  .collection-container {
+    padding: 0 0.75rem;
+  }
+
+  .version-section {
+    margin-bottom: 1.4rem;
+  }
+
+  .version-title {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 5px;
+    padding: 0.65rem;
+  }
+
+  .item-cell {
+    scroll-margin-top: 165px;
+  }
+
+  .item-cell img {
+    max-width: 36px;
+    max-height: 36px;
+  }
+
+  /* Modal dopasowany do małego ekranu i klawiatury ekranowej */
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: 0.75rem;
+    overflow-y: auto;
+  }
+
+  .modal-card {
+    margin-top: 1rem;
+    padding: 1.15rem;
+  }
+
+  .modal-sprite-box {
+    height: 68px;
+    margin-bottom: 0.75rem;
+  }
+
+  #modal-sprite {
+    max-width: 56px;
+    max-height: 56px;
+  }
+
+  .modal-quote {
+    font-size: 1.1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hints-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}

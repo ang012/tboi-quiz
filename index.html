@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBOI Collection Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Przyklejony górny pasek podążający przy przewijaniu -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="title-area">
+          <h1>TBOI Collection Quiz</h1>
+          <p class="subtitle" id="ui-subtitle">Najedź na sylwetkę dla Pickup Quote, wpisz nazwę u góry lub kliknij kafelek po podpowiedzi.</p>
+        </div>
+
+        <div class="controls-area">
+          <button type="button" class="lang-btn" id="btn-lang" title="Switch language / Zmień język">EN</button>
+
+          <label class="hardmode-toggle" id="hardmode-label" title="Brak podpowiedzi oraz wymagana dokładna pisownia (wielkie litery, przedrostki i znaki specjalne)">
+            <input type="checkbox" id="hardmode-checkbox" />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Hardmode</span>
+          </label>
+
+          <div class="progress-text">
+            <span id="ui-unlocked-label">Odblokowano:</span> <strong id="unlocked-count">0</strong> / <span id="total-count">0</span>
+          </div>
+          <button type="button" class="reset-btn" id="btn-reset">Resetuj postęp</button>
+        </div>
+      </div>
+
+      <!-- Globalny pasek wpisywania na górze -->
+      <div class="global-guess-bar">
+        <div class="search-wrapper global-search">
+          <div class="input-row">
+            <input
+              type="text"
+              id="global-guess-input"
+              placeholder="Wpisz pełną nazwę przedmiotu i wciśnij Enter..."
+              autocomplete="off"
+            />
+            <button type="button" class="submit-btn" id="btn-global-submit">Odblokuj</button>
+          </div>
+        </div>
+        <div id="global-feedback" class="global-feedback"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="collection-container" class="collection-container"></main>
+
+  <!-- Dymek po najechaniu na ikonę -->
+  <div id="hover-tooltip" class="hover-tooltip hidden">
+    <span id="tooltip-version" class="tooltip-version"></span>
+    <p id="tooltip-quote" class="tooltip-quote"></p>
+    <p id="tooltip-name" class="tooltip-name hidden"></p>
+  </div>
+
+  <!-- Okienko szczegółów / podpowiedzi po kliknięciu w ikonę -->
+  <div id="guess-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button type="button" class="close-modal" id="btn-close-modal">&times;</button>
+
+      <div class="modal-header">
+        <span class="badge" id="modal-version">Rebirth</span>
+        <span class="badge hardmode-badge hidden" id="modal-hardmode-badge">HARDMODE</span>
+        <span class="badge id-badge hidden" id="modal-id">ID: 1</span>
+      </div>
+
+      <div class="modal-sprite-box">
+        <img id="modal-sprite" class="silhouette" src="" alt="Item" />
+      </div>
+
+      <blockquote class="modal-quote" id="modal-quote">"..."</blockquote>
+      <h2 class="modal-revealed-name hidden" id="modal-revealed-name">Nazwa przedmiotu</h2>
+
+      <div class="hints-row" id="modal-hints-row">
+        <button type="button" class="hint-btn" id="btn-hint-quality">Pokaż Quality</button>
+        <button type="button" class="hint-btn" id="btn-hint-pool">Pokaż Item Pool</button>
+      </div>
+
+      <div class="hints-display">
+        <p class="hint-text hidden" id="modal-hint-quality"></p>
+        <p class="hint-text hidden" id="modal-hint-pool"></p>
+      </div>
+
+      <div class="search-wrapper" id="modal-search-wrapper">
+        <div class="input-row">
+          <input
+            type="text"
+            id="guess-input"
+            placeholder="Wpisz nazwę przedmiotu i wciśnij Enter..."
+            autocomplete="off"
+          />
+          <button type="button" class="submit-btn" id="btn-submit-guess">Sprawdź</button>
+        </div>
+      </div>
+
+      <p class="feedback-msg hidden" id="feedback-msg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
