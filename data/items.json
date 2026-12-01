@@ -7138,17 +7138,6 @@
     "sprite": "data/sprites/619.png"
   },
   {
-    "id": 619,
-    "name": "Birthright (Tainted)",
-    "pickup_quote": "???",
-    "version": "Repentance",
-    "quality": "3",
-    "pools": [
-      "Shop"
-    ],
-    "sprite": "data/sprites/619.png"
-  },
-  {
     "id": 621,
     "name": "Red Stew",
     "pickup_quote": "Full HP + temporary DMG up",
